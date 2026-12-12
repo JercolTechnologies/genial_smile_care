@@ -39,7 +39,7 @@ export default function Hero() {
               Agenda tu valoración
             </a>
             <a
-              href="#servicios"
+              href="#capacitaciones"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-7 py-3.5 text-sm font-semibold text-darkText transition-colors hover:border-primary/40 hover:text-primary"
             >
               Conoce nuestros servicios

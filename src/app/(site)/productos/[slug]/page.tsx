@@ -1,11 +1,13 @@
+import Link from "next/link";
+
 interface ProductPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
-export default function ProductPage({ params }: ProductPageProps) {
-  const { slug } = params;
+export default async function ProductPage({ params }: ProductPageProps) {
+  const { slug } = await params;
 
   // TODO: Fetch del producto por slug desde Sanity
   // const product = await getProduct(slug);
@@ -15,9 +17,9 @@ export default function ProductPage({ params }: ProductPageProps) {
     <main className="min-h-screen py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <a href="/productos" className="text-blue-600 hover:underline">
+          <Link href="/productos" className="text-primary hover:underline">
             ← Volver a Productos
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

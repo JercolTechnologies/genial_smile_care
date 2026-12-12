@@ -1,17 +1,22 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 
 const serviceLinks = [
-  "Capacitaciones",
-  "Inspección Normativa",
-  "Jornadas de Higiene Oral",
-  "Promoción y Prevención",
-];
+  { label: "Capacitaciones y Cursos", href: "/#capacitaciones" },
+  { label: "Inspección y Auditoría", href: "/#inspeccion" },
+  { label: "Promoción y Prevención", href: "/#jornadas" },
+  { label: "Insumos de Higiene Oral", href: "/#productos" },
+] as const;
 
 const contactInfo = [
-  { icon: Phone, label: "+591 000 000 00" },
-  { icon: Mail, label: "contacto@genialsmilecare.com" },
-  { icon: MapPin, label: "Calle Ejemplo #123, Ciudad" },
+  { icon: Phone, label: "+57 311 340 3728", href: "tel:+573113403728" },
+  {
+    icon: Mail,
+    label: "contacto@genialsmilecare.com",
+    href: "mailto:contacto@genialsmilecare.com",
+  },
+  { icon: MapPin, label: "Córdoba, Colombia" },
 ];
 
 const socialLinks = [
@@ -44,7 +49,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           {/* Marca */}
           <div>
-            <a href="#inicio" className="flex items-center gap-2.5">
+            <Link href="/#inicio" className="flex items-center gap-2.5">
               <Image
                 src="/images/logo-genial-smile-care.png"
                 alt="Logo de Genial Smile Care"
@@ -53,7 +58,7 @@ export default function Footer() {
                 className="h-11 w-auto logo-accent"
               />
               <span className="text-lg font-bold">Genial Smile Care</span>
-            </a>
+            </Link>
             <p className="mt-4 max-w-sm text-sm text-white/70">
               Cuidado y educación en salud bucal para toda la familia:
               capacitaciones, inspecciones normativas y jornadas de higiene
@@ -82,13 +87,13 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">
               {serviceLinks.map((link) => (
-                <li key={link}>
-                  <a
-                    href="#servicios"
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
                     className="transition-colors hover:text-accent"
                   >
-                    {link}
-                  </a>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -100,10 +105,19 @@ export default function Footer() {
               Contacto
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-white/70">
-              {contactInfo.map(({ icon: Icon, label }) => (
+              {contactInfo.map(({ icon: Icon, label, href }) => (
                 <li key={label} className="flex items-center gap-3">
                   <Icon className="h-4 w-4 shrink-0 text-accent" />
-                  <span>{label}</span>
+                  {href ? (
+                    <a
+                      href={href}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {label}
+                    </a>
+                  ) : (
+                    <span>{label}</span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -115,7 +129,17 @@ export default function Footer() {
             © {new Date().getFullYear()} Genial Smile Care · Todos los derechos
             reservados.
           </p>
-          <p>Salud bucal para toda la vida.</p>
+          <p>
+            Desarrollado por{" "}
+            <a
+              href="https://jercoltechweb.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white/80 underline-offset-4 transition-colors hover:text-accent hover:underline"
+            >
+              Jercol Technologies
+            </a>
+          </p>
         </div>
       </div>
     </footer>

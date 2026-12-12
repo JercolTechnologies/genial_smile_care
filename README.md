@@ -14,8 +14,9 @@ Plataforma digital para Genial Smile Care - Servicios de higiene bucal y capacit
 
 ```
 genial-smile-care/
-├── .cline/                 # Instrucciones para agentes
-├── docs/                   # Documentación
+├── docs/                   # Documentación e índice de ADRs
+│   └── adr/               # ADRs individuales
+├── GEMINI.md              # Guía y reglas para el agente
 ├── src/
 │   ├── app/               # Páginas y rutas (Next.js App Router)
 │   ├── components/        # Componentes React
@@ -67,9 +68,8 @@ genial-smile-care/
 
 ## 📚 Documentación
 
-- [Guía del Agente](docs/AGENT.md) - Funcionalidades y tipos de datos
-- [ADR](docs/ADR.md) - Decisiones arquitectónicas
-- [Instrucciones Cline](docs/.cline/instructions.md) - Reglas de desarrollo
+- [Guía del Agente](GEMINI.md) - Reglas de trabajo, estilo y convenciones
+- [ADR](docs/ADR.md) - Índice de decisiones arquitectónicas (`docs/adr/`)
 
 ## 🔗 Próximos Pasos
 
@@ -80,7 +80,7 @@ genial-smile-care/
 
 ## 📧 Contacto
 
-Para dudas sobre el desarrollo, consultar la guía del agente en `docs/AGENT.md`.
+Para dudas sobre el desarrollo, consultar la guía del agente en `GEMINI.md`.
 
 ---
 
