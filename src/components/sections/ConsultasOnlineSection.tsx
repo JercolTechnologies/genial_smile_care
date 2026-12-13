@@ -1,8 +1,12 @@
+"use client";
+
 import { Globe, Laptop, CheckCircle2, CalendarClock } from "lucide-react";
-import { mockOnlineConsultation } from "@/components/mock/data";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export default function ConsultasOnlineSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="consultas-online"
@@ -15,19 +19,17 @@ export default function ConsultasOnlineSection() {
             <div className="p-8 sm:p-12">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-accent">
                 <Globe className="h-3.5 w-3.5" />
-                Atención Internacional · Español / English
+                {t.consultasOnline.badge}
               </span>
 
               <h2 className="mt-4 text-3xl font-extrabold text-darkText sm:text-4xl">
-                {mockOnlineConsultation.title}
+                {t.consultasOnline.title}
               </h2>
 
-              <p className="mt-4 text-gray-600">
-                {mockOnlineConsultation.subtitle}
-              </p>
+              <p className="mt-4 text-gray-600">{t.consultasOnline.subtitle}</p>
 
               <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                {mockOnlineConsultation.languages.map((language) => (
+                {(["Español", "English"] as const).map((language) => (
                   <span
                     key={language}
                     className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-bold text-primary"
@@ -38,12 +40,12 @@ export default function ConsultasOnlineSection() {
                 ))}
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-medium text-gray-600 ring-1 ring-gray-200/80">
                   <CalendarClock className="h-3.5 w-3.5 text-accent" />
-                  {mockOnlineConsultation.availability}
+                  {t.consultasOnline.availability}
                 </span>
               </div>
 
               <ul className="mt-7 space-y-3">
-                {mockOnlineConsultation.highlights.map((item) => (
+                {t.consultasOnline.highlights.map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-2.5 text-sm text-gray-700"
@@ -56,7 +58,7 @@ export default function ConsultasOnlineSection() {
 
               <div className="mt-8">
                 <WhatsAppButton
-                  message="Hola Genial Smile Care, me interesa una consulta odontológica online (Español / English). ¿Me compartes disponibilidad e información?"
+                  message={t.consultasOnline.whatsappMsg}
                   size="lg"
                 />
               </div>
@@ -72,11 +74,10 @@ export default function ConsultasOnlineSection() {
                   <Laptop className="h-7 w-7 text-white" />
                 </span>
                 <h3 className="mt-6 text-2xl font-bold">
-                  Care without borders / Atención sin fronteras
+                  {t.consultasOnline.cardTitle}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/85">
-                  Orientación profesional desde Colombia para pacientes,
-                  familias y equipos de salud en cualquier país, en tu idioma.
+                  {t.consultasOnline.cardDesc}
                 </p>
               </div>
 

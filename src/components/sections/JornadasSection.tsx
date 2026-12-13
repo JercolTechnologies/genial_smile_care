@@ -10,22 +10,23 @@ import {
   CheckCircle2,
   CalendarDays,
 } from "lucide-react";
-import { mockJornadas } from "@/components/mock/data";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import type { LucideIcon } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
-const jornadaIcons: Record<string, LucideIcon> = {
-  baby: Baby,
-  youth: GraduationCap,
-  adult: User,
-  senior: HeartHandshake,
-  prevention: Sparkles,
-};
+const jornadaIcons = [
+  Baby,
+  GraduationCap,
+  User,
+  HeartHandshake,
+  Sparkles,
+] as const;
 
 export default function JornadasSection() {
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = mockJornadas[activeIndex];
-  const ActiveIcon = jornadaIcons[active.icon] ?? Sparkles;
+  const items = t.jornadas.items;
+  const active = items[activeIndex] ?? items[0];
+  const ActiveIcon = jornadaIcons[activeIndex] ?? Sparkles;
 
   return (
     <section
@@ -35,25 +36,22 @@ export default function JornadasSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-accent shadow-sm ring-1 ring-accent/25">
-            Promoción y Prevención
+            {t.jornadas.badge}
           </span>
           <h2 className="mt-4 text-3xl font-extrabold text-darkText sm:text-4xl">
-            Tratamientos odontológicos de promoción y prevención
+            {t.jornadas.title}
           </h2>
-          <p className="mt-4 text-gray-600">
-            Programas preventivos, educación en higiene oral y jornadas
-            comunitarias diseñadas para cada etapa de la vida.
-          </p>
+          <p className="mt-4 text-gray-600">{t.jornadas.subtitle}</p>
         </div>
 
         {/* Pestañas por público objetivo */}
         <div className="mt-10 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center">
-          {mockJornadas.map((jornada, index) => {
-            const TabIcon = jornadaIcons[jornada.icon] ?? Sparkles;
+          {items.map((jornada, index) => {
+            const TabIcon = jornadaIcons[index] ?? Sparkles;
             const isActive = index === activeIndex;
             return (
               <button
-                key={jornada._id}
+                key={jornada.audience}
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
@@ -105,18 +103,18 @@ export default function JornadasSection() {
 
             <div className="mt-8 border-t border-gray-100 pt-6">
               <WhatsAppButton
-                message={`Hola Genial Smile Care, me interesa recibir información sobre ${active.title} (${active.audience}). ¿Me pueden orientar?`}
+                message={t.jornadas.whatsappMsg(active.title, active.audience)}
                 size="md"
               />
             </div>
           </div>
 
           <div className="grid gap-3">
-            {mockJornadas.map((jornada, index) => {
-              const CardIcon = jornadaIcons[jornada.icon] ?? Sparkles;
+            {items.map((jornada, index) => {
+              const CardIcon = jornadaIcons[index] ?? Sparkles;
               return (
                 <button
-                  key={jornada._id}
+                  key={jornada.title}
                   type="button"
                   onClick={() => setActiveIndex(index)}
                   className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition ${

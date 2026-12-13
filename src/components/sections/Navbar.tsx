@@ -15,48 +15,21 @@ import {
   Laptop,
 } from "lucide-react";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
-const NAVBAR_WHATSAPP_MESSAGE =
-  "Hola Genial Smile Care, vengo desde la página web y me gustaría recibir más información.";
-
-const serviceItems = [
-  {
-    label: "Cursos de Certificación",
-    description: "$19.900 COP · Plataforma 24/7",
-    href: "/#capacitaciones",
-    icon: GraduationCap,
-  },
-  {
-    label: "Instrumentales Odontológicos",
-    description: "Video y guía visual paso a paso",
-    href: "/#instrumentales",
-    icon: Video,
-  },
-  {
-    label: "Auditoría y Consultoría",
-    description: "Checklist, resoluciones y auxiliares",
-    href: "/#auditoria",
-    icon: ClipboardCheck,
-  },
-  {
-    label: "Promoción y Prevención",
-    description: "Jornadas por etapa de la vida",
-    href: "/#jornadas",
-    icon: HeartHandshake,
-  },
-  {
-    label: "Consultas Online",
-    description: "Atención bilingüe (ES / EN)",
-    href: "/#consultas-online",
-    icon: Laptop,
-  },
+const serviceIcons = [
+  GraduationCap,
+  Video,
+  ClipboardCheck,
+  HeartHandshake,
+  Laptop,
 ] as const;
 
 export default function Navbar() {
+  const { lang, setLang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [lang, setLang] = useState<"ES" | "EN">("ES");
   const dropdownRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
@@ -122,7 +95,7 @@ export default function Navbar() {
               href="/#inicio"
               className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
             >
-              Inicio
+              {t.nav.inicio}
             </Link>
           </li>
 
@@ -145,7 +118,7 @@ export default function Navbar() {
                   : "text-gray-600 hover:text-primary"
               }`}
             >
-              Servicios
+              {t.nav.servicios}
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
                   servicesOpen ? "rotate-180 text-primary" : ""
@@ -160,8 +133,8 @@ export default function Navbar() {
                 className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-2"
               >
                 <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white p-2 shadow-xl shadow-darkText/10 ring-1 ring-black/5">
-                  {serviceItems.map((item) => {
-                    const Icon = item.icon;
+                  {t.nav.services.map((item, idx) => {
+                    const Icon = serviceIcons[idx] ?? GraduationCap;
                     return (
                       <Link
                         key={item.href}
@@ -194,7 +167,7 @@ export default function Navbar() {
               href="/#productos"
               className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
             >
-              Insumos
+              {t.nav.insumos}
             </Link>
           </li>
 
@@ -203,14 +176,14 @@ export default function Navbar() {
               href="/#quienes-somos"
               className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
             >
-              Quiénes somos
+              {t.nav.quienesSomos}
             </Link>
           </li>
         </ul>
 
         {/* Acciones derecha desktop: CTA + selector ES/EN */}
         <div className="hidden items-center gap-3 lg:flex">
-          <WhatsAppButton message={NAVBAR_WHATSAPP_MESSAGE} size="md" />
+          <WhatsAppButton message={t.nav.whatsappMessage} size="md" />
 
           <div
             role="group"
@@ -264,7 +237,7 @@ export default function Navbar() {
                 onClick={closeAll}
                 className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
               >
-                Inicio
+                {t.nav.inicio}
               </Link>
             </li>
 
@@ -276,7 +249,7 @@ export default function Navbar() {
                 aria-expanded={mobileServicesOpen}
                 className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
               >
-                <span>Servicios</span>
+                <span>{t.nav.servicios}</span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-200 ${
                     mobileServicesOpen ? "rotate-180 text-primary" : ""
@@ -286,8 +259,8 @@ export default function Navbar() {
 
               {mobileServicesOpen && (
                 <ul className="mt-1 space-y-1 border-l-2 border-primary/20 pl-3">
-                  {serviceItems.map((item) => {
-                    const Icon = item.icon;
+                  {t.nav.services.map((item, idx) => {
+                    const Icon = serviceIcons[idx] ?? GraduationCap;
                     return (
                       <li key={item.href}>
                         <Link
@@ -318,7 +291,7 @@ export default function Navbar() {
                 onClick={closeAll}
                 className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
               >
-                Insumos
+                {t.nav.insumos}
               </Link>
             </li>
 
@@ -328,7 +301,7 @@ export default function Navbar() {
                 onClick={closeAll}
                 className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
               >
-                Quiénes somos
+                {t.nav.quienesSomos}
               </Link>
             </li>
           </ul>
@@ -336,7 +309,7 @@ export default function Navbar() {
           {/* CTA + Idioma móvil */}
           <div className="mt-4 flex flex-col gap-3 border-t border-gray-100 pt-4">
             <WhatsAppButton
-              message={NAVBAR_WHATSAPP_MESSAGE}
+              message={t.nav.whatsappMessage}
               fullWidth
               onClick={closeAll}
             />
@@ -344,7 +317,7 @@ export default function Navbar() {
             <div className="flex items-center justify-between px-1">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500">
                 <Globe className="h-3.5 w-3.5" />
-                Idioma
+                {t.nav.idioma}
               </span>
               <div
                 role="group"

@@ -1,5 +1,7 @@
-import { getWhatsAppUrl } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+"use client";
+
+import { getWhatsAppUrl, cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 interface IWhatsAppButtonProps {
   message: string;
@@ -41,13 +43,16 @@ const sizeClasses = {
 
 export default function WhatsAppButton({
   message,
-  label = "Escríbenos",
+  label,
   variant = "primary",
   size = "md",
   fullWidth = false,
   onClick,
   className,
 }: IWhatsAppButtonProps) {
+  const { t } = useLanguage();
+  const displayLabel = label ?? t.whatsappDefaultLabel;
+
   return (
     <a
       href={getWhatsAppUrl(message)}
@@ -63,7 +68,7 @@ export default function WhatsAppButton({
       )}
     >
       <WhatsAppIcon className={size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"} />
-      <span>{label}</span>
+      <span>{displayLabel}</span>
     </a>
   );
 }

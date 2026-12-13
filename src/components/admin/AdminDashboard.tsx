@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { slugify } from "@/lib/utils";
+import { IMAGE_PRESETS, resizeImageToStandard } from "@/lib/imageResize";
 
 type TabId = "insumos" | "cursos" | "instrumentales" | "checklist";
 
@@ -239,12 +240,24 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
     setUploading(true);
     try {
       const supabase = createSupabaseBrowserClient();
-      const ext = file.name.split(".").pop()?.toLowerCase() ?? "bin";
-      const filePath = `${folder}/${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, ""))}.${ext}`;
+      const preset = IMAGE_PRESETS[folder];
+      const isRasterImage =
+        file.type.startsWith("image/") && file.type !== "image/svg+xml";
+
+      const { blob, ext, contentType } = isRasterImage
+        ? await resizeImageToStandard(file, preset)
+        : {
+            blob: file,
+            ext: file.name.split(".").pop()?.toLowerCase() ?? "bin",
+            contentType: file.type || "application/octet-stream",
+          };
+
+      const baseName = slugify(file.name.replace(/\.[^.]+$/, "")) || "archivo";
+      const filePath = `${folder}/${Date.now()}-${baseName}.${ext}`;
 
       const { error } = await supabase.storage
         .from("media")
-        .upload(filePath, file, { upsert: true });
+        .upload(filePath, blob, { upsert: true, contentType });
 
       if (error) {
         notify("err", `Error al subir archivo: ${error.message}`);
@@ -253,10 +266,41 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
 
       const { data } = supabase.storage.from("media").getPublicUrl(filePath);
       onUploaded(data.publicUrl);
-      notify("ok", "Archivo subido correctamente a Supabase Storage.");
+      notify(
+        "ok",
+        isRasterImage
+          ? `Imagen optimizada a ${preset.label} y subida correctamente.`
+          : "Archivo subido correctamente a Supabase Storage."
+      );
+    } catch (err) {
+      notify(
+        "err",
+        err instanceof Error
+          ? err.message
+          : "No se pudo procesar ni subir el archivo."
+      );
     } finally {
       setUploading(false);
       event.target.value = "";
+    }
+  }
+
+  async function autoTranslate(
+    fields: Record<string, string | string[] | null>
+  ): Promise<Record<string, string | string[] | null> | null> {
+    try {
+      const res = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields }),
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as {
+        translated?: Record<string, string | string[] | null>;
+      };
+      return data.translated ?? null;
+    } catch {
+      return null;
     }
   }
 
@@ -265,12 +309,23 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
     setSaving(true);
     try {
       const supabase = createSupabaseBrowserClient();
-      const payload = {
+      const translated = await autoTranslate({
         name: insName.trim(),
-        slug: slugify(insName.trim()),
         category: insCategory.trim() || "Cuidado Oral",
         description: insDescription.trim(),
         usage: insUsage.trim() || null,
+      });
+
+      const payload = {
+        name: insName.trim(),
+        name_en: (translated?.name as string | null) ?? null,
+        slug: slugify(insName.trim()),
+        category: insCategory.trim() || "Cuidado Oral",
+        category_en: (translated?.category as string | null) ?? null,
+        description: insDescription.trim(),
+        description_en: (translated?.description as string | null) ?? null,
+        usage: insUsage.trim() || null,
+        usage_en: (translated?.usage as string | null) ?? null,
         image_url: insImageUrl.trim() || null,
         is_active: insActive,
       };
@@ -284,7 +339,12 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
         return;
       }
 
-      notify("ok", editingId ? "Insumo actualizado." : "Insumo creado.");
+      notify(
+        "ok",
+        translated
+          ? "Insumo guardado y traducido automáticamente al inglés."
+          : "Insumo guardado (traducción automática no disponible)."
+      );
       resetForms();
       await loadAll();
     } finally {
@@ -302,15 +362,29 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
         .map((t) => t.trim())
         .filter(Boolean);
 
+      const translated = await autoTranslate({
+        title: curTitle.trim(),
+        description: curDescription.trim(),
+        resolution_ref: curResolution.trim() || null,
+        topics,
+      });
+
       const payload = {
         title: curTitle.trim(),
+        title_en: (translated?.title as string | null) ?? null,
         slug: slugify(curTitle.trim()),
         category: curCategory,
         price: Number(curPrice) || 19900,
         duration_hours: Number(curHours) || 20,
         resolution_ref: curResolution.trim() || null,
+        resolution_ref_en:
+          (translated?.resolution_ref as string | null) ?? null,
         description: curDescription.trim(),
+        description_en: (translated?.description as string | null) ?? null,
         topics,
+        topics_en: Array.isArray(translated?.topics)
+          ? (translated.topics as string[])
+          : null,
         video_url: curVideoUrl.trim() || null,
         is_active: curActive,
       };
@@ -324,7 +398,12 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
         return;
       }
 
-      notify("ok", editingId ? "Curso actualizado." : "Curso creado.");
+      notify(
+        "ok",
+        translated
+          ? "Curso guardado y traducido automáticamente al inglés."
+          : "Curso guardado."
+      );
       resetForms();
       await loadAll();
     } finally {
@@ -337,12 +416,22 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
     setSaving(true);
     try {
       const supabase = createSupabaseBrowserClient();
+      const translated = await autoTranslate({
+        name: instName.trim(),
+        function: instFunction.trim(),
+        organization_tip: instTip.trim(),
+      });
+
       const payload = {
         name: instName.trim(),
+        name_en: (translated?.name as string | null) ?? null,
         category: instCategory,
         step: instStep ? Number(instStep) : null,
         function: instFunction.trim(),
+        function_en: (translated?.function as string | null) ?? null,
         organization_tip: instTip.trim(),
+        organization_tip_en:
+          (translated?.organization_tip as string | null) ?? null,
         image_url: instImageUrl.trim() || null,
         is_active: instActive,
       };
@@ -361,7 +450,9 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
 
       notify(
         "ok",
-        editingId ? "Instrumental actualizado." : "Instrumental creado."
+        translated
+          ? "Instrumental guardado y traducido automáticamente al inglés."
+          : "Instrumental guardado."
       );
       resetForms();
       await loadAll();
@@ -380,12 +471,21 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
         .map((i) => i.trim())
         .filter(Boolean);
 
+      const translated = await autoTranslate({
+        authority: chkAuthority.trim(),
+        items,
+      });
+
       const payload = {
         level: chkLevel,
         name: chkName.trim(),
         authority: chkAuthority.trim(),
+        authority_en: (translated?.authority as string | null) ?? null,
         status: chkStatus,
         items,
+        items_en: Array.isArray(translated?.items)
+          ? (translated.items as string[])
+          : null,
         is_active: chkActive,
       };
 
@@ -403,7 +503,9 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
 
       notify(
         "ok",
-        editingId ? "Lista de chequeo actualizada." : "Lista de chequeo creada."
+        translated
+          ? "Lista de chequeo guardada y traducida automáticamente al inglés."
+          : "Lista de chequeo guardada."
       );
       resetForms();
       await loadAll();
@@ -646,6 +748,9 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
                     <label className="block text-xs font-semibold text-gray-700">
                       Imagen del insumo
                     </label>
+                    <p className="mt-0.5 text-[11px] text-gray-500">
+                      Se ajusta automáticamente a {IMAGE_PRESETS.insumos.label}.
+                    </p>
                     <div className="mt-1.5 flex items-center gap-3">
                       <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-primary/50 bg-primary/5 px-4 py-2 text-xs font-semibold text-primary transition hover:bg-primary/10">
                         <Upload className="h-4 w-4" />
@@ -928,6 +1033,10 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
                     <label className="block text-xs font-semibold text-gray-700">
                       Foto del instrumental (opcional)
                     </label>
+                    <p className="mt-0.5 text-[11px] text-gray-500">
+                      Se ajusta automáticamente a{" "}
+                      {IMAGE_PRESETS.instrumentales.label}.
+                    </p>
                     <div className="mt-1.5 flex items-center gap-3">
                       <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-primary/50 bg-primary/5 px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/10">
                         <Upload className="h-4 w-4" />

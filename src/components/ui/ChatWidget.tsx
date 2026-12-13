@@ -4,31 +4,10 @@ import { useEffect, useState } from "react";
 import { X, ChevronRight } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppButton";
-
-const quickTopics = [
-  {
-    label: "Cursos de certificación ($19.900)",
-    message:
-      "Hola Genial Smile Care, me interesan los cursos de certificación laboral ($19.900 COP) en la plataforma 24/7. ¿Me compartes información?",
-  },
-  {
-    label: "Auditoría interna / Lista de chequeo",
-    message:
-      "Hola Genial Smile Care, me interesa información sobre auditoría interna y listas de chequeo para mi consultorio.",
-  },
-  {
-    label: "Consultas online (ES / EN)",
-    message:
-      "Hola Genial Smile Care, me interesa una consulta odontológica online (Español / English). ¿Me compartes disponibilidad?",
-  },
-  {
-    label: "Otra consulta general",
-    message:
-      "Hola Genial Smile Care, vengo desde la página web y me gustaría recibir más información.",
-  },
-] as const;
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export default function ChatWidget() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -57,9 +36,7 @@ export default function ChatWidget() {
                 <p className="text-sm font-bold leading-tight">
                   Genial Smile Care
                 </p>
-                <p className="text-[11px] text-white/85">
-                  Elige un tema para escribirnos
-                </p>
+                <p className="text-[11px] text-white/85">{t.chat.subtitle}</p>
               </div>
             </div>
             <button
@@ -73,7 +50,7 @@ export default function ChatWidget() {
           </div>
 
           <div className="space-y-2 p-3">
-            {quickTopics.map((topic) => (
+            {t.chat.topics.map((topic) => (
               <a
                 key={topic.label}
                 href={getWhatsAppUrl(topic.message)}
@@ -103,7 +80,7 @@ export default function ChatWidget() {
         ) : (
           <>
             <WhatsAppIcon className="h-5 w-5" />
-            <span className="hidden sm:inline">Escríbenos</span>
+            <span className="hidden sm:inline">{t.chat.buttonLabel}</span>
           </>
         )}
       </button>

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { mockCourses, mockInstrumentales } from "@/components/mock/data";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { ICourse, IInstrumental, InstrumentalCategory } from "@/types";
 import type { LucideIcon } from "lucide-react";
 
@@ -49,6 +50,8 @@ export default function CapacitacionesSection({
   courses = mockCourses,
   instrumentales = mockInstrumentales,
 }: ICapacitacionesSectionProps) {
+  const { lang, t } = useLanguage();
+  const isEn = lang === "EN";
   const [activeCategory, setActiveCategory] = useState<InstrumentalCategory>(
     "Acabado y Pulido"
   );
@@ -72,17 +75,15 @@ export default function CapacitacionesSection({
         {/* Encabezado: Cursos de Certificación Laboral */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-accent shadow-sm ring-1 ring-accent/25">
-            Educación · Plataforma 24/7
+            {t.capacitaciones.badge}
           </span>
           <h2 className="mt-4 text-3xl font-extrabold text-darkText sm:text-4xl">
-            Cursos de certificación para vinculación laboral
+            {t.capacitaciones.title}
           </h2>
           <p className="mt-4 text-gray-600">
-            Accede en cualquier momento a nuestra plataforma virtual 24/7 y
-            obtén tus certificados de formación continua exigidos en el sector
-            salud en Colombia por solo{" "}
-            <strong className="font-bold text-primary">$19.900 COP</strong> cada
-            uno.
+            {t.capacitaciones.subtitlePrefix}{" "}
+            <strong className="font-bold text-primary">$19.900 COP</strong>{" "}
+            {t.capacitaciones.subtitleSuffix}
           </p>
         </div>
 
@@ -90,6 +91,15 @@ export default function CapacitacionesSection({
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {laborCourses.map((course) => {
             const Icon = courseIcons[course.icon] ?? ShieldAlert;
+            const title = (isEn && course.titleEn) || course.title;
+            const description =
+              (isEn && course.descriptionEn) || course.description;
+            const resolutionRef =
+              (isEn && course.resolutionRefEn) || course.resolutionRef;
+            const topics =
+              isEn && course.topicsEn && course.topicsEn.length > 0
+                ? course.topicsEn
+                : course.topics;
             return (
               <article
                 key={course._id}
@@ -108,28 +118,26 @@ export default function CapacitacionesSection({
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-gray-500">
                       <Clock className="h-3 w-3 text-accent" />
-                      {course.durationHours} horas · 24/7
+                      {course.durationHours} {t.capacitaciones.hoursSuffix}
                     </span>
                   </div>
                 </div>
 
                 <h3 className="mt-5 text-lg font-bold text-darkText">
-                  {course.title}
+                  {title}
                 </h3>
 
-                {course.resolutionRef && (
+                {resolutionRef && (
                   <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
                     <FileCheck2 className="h-3.5 w-3.5 shrink-0" />
-                    {course.resolutionRef}
+                    {resolutionRef}
                   </p>
                 )}
 
-                <p className="mt-3 text-sm text-gray-600">
-                  {course.description}
-                </p>
+                <p className="mt-3 text-sm text-gray-600">{description}</p>
 
                 <ul className="mt-4 flex-1 space-y-2 border-t border-gray-100 pt-4">
-                  {course.topics.map((topic) => (
+                  {topics.map((topic) => (
                     <li
                       key={topic}
                       className="flex items-start gap-2 text-xs text-gray-700"
@@ -141,7 +149,10 @@ export default function CapacitacionesSection({
                 </ul>
 
                 <WhatsAppButton
-                  message={`Hola Genial Smile Care, me interesa el curso de ${course.title} (${formatCOP(course.price)} ${course.currency}) en la plataforma 24/7. ¿Me compartes la información para inscribirme?`}
+                  message={t.capacitaciones.courseMsg(
+                    title,
+                    `${formatCOP(course.price)} ${course.currency}`
+                  )}
                   fullWidth
                   className="mt-6"
                 />
@@ -159,20 +170,22 @@ export default function CapacitacionesSection({
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
                 <Video className="h-3.5 w-3.5" />
-                Capacitación Clínica + Video
+                {t.capacitaciones.instBadge}
               </span>
               <h3 className="mt-4 text-2xl font-extrabold text-darkText sm:text-3xl">
-                {instrumentalCourse?.title ??
-                  "Organización de Instrumentales Odontológicos"}
+                {(isEn && instrumentalCourse?.titleEn) ||
+                  instrumentalCourse?.title ||
+                  t.capacitaciones.instFallbackTitle}
               </h3>
               <p className="mt-3 text-gray-600">
-                {instrumentalCourse?.description ??
-                  "Aprende la clasificación, secuencia de uso, armado de bandejas y alistamiento de esterilización del instrumental odontológico con apoyo audiovisual."}
+                {(isEn && instrumentalCourse?.descriptionEn) ||
+                  instrumentalCourse?.description ||
+                  t.capacitaciones.instFallbackDesc}
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold text-primary ring-1 ring-primary/20">
-                  Valor:{" "}
+                  {t.capacitaciones.instPriceLabel}{" "}
                   {formatCOP(instrumentalCourse?.price ?? 19900)} COP
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-medium text-gray-600">
@@ -183,7 +196,7 @@ export default function CapacitacionesSection({
               </div>
 
               <WhatsAppButton
-                message="Hola Genial Smile Care, me interesa la capacitación en Organización de Instrumentales Odontológicos. ¿Me podrías dar más información?"
+                message={t.capacitaciones.instMsg}
                 size="lg"
                 className="mt-6"
               />
@@ -206,14 +219,13 @@ export default function CapacitacionesSection({
                       <PlayCircle className="h-9 w-9" />
                     </span>
                     <p className="mt-4 text-base font-bold">
-                      Video: Instrumentales Odontológicos
+                      {t.capacitaciones.videoTitle}
                     </p>
                     <p className="mt-1 max-w-xs text-xs text-white/75">
-                      Demostración práctica de organización de bandejas,
-                      limpieza, empaque y esterilización paso a paso.
+                      {t.capacitaciones.videoDesc}
                     </p>
                     <span className="mt-4 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
-                      Espacio reservado para video oficial
+                      {t.capacitaciones.videoReserved}
                     </span>
                   </div>
                 </div>
@@ -227,11 +239,10 @@ export default function CapacitacionesSection({
               <div>
                 <h4 className="flex items-center gap-2 text-lg font-bold text-darkText">
                   <Wrench className="h-5 w-5 text-primary" />
-                  Guía didáctica de instrumentales por categoría
+                  {t.capacitaciones.guideTitle}
                 </h4>
                 <p className="mt-1 text-xs text-gray-500">
-                  Explora cada grupo para ver su función clínica y recomendación
-                  de organización en bandeja.
+                  {t.capacitaciones.guideDesc}
                 </p>
               </div>
             </div>
@@ -251,7 +262,7 @@ export default function CapacitacionesSection({
                         : "bg-surface text-gray-600 hover:bg-primary/10 hover:text-primary"
                     }`}
                   >
-                    {category}
+                    {t.capacitaciones.categories[category] ?? category}
                   </button>
                 );
               })}
@@ -259,37 +270,45 @@ export default function CapacitacionesSection({
 
             {/* Fichas visuales de instrumentales */}
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredInstrumentales.map((item) => (
-                <div
-                  key={item._id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-surface/90 transition hover:border-primary/30 hover:bg-white hover:shadow-sm"
-                >
-                  {item.imageUrl && (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      className="h-36 w-full object-cover"
-                    />
-                  )}
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <h5 className="font-bold text-darkText">{item.name}</h5>
-                      {item.step != null && (
-                        <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                          Paso {item.step}
-                        </span>
-                      )}
+              {filteredInstrumentales.map((item) => {
+                const name = (isEn && item.nameEn) || item.name;
+                const fn = (isEn && item.functionEn) || item.function;
+                const tip =
+                  (isEn && item.organizationTipEn) || item.organizationTip;
+                return (
+                  <div
+                    key={item._id}
+                    className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-surface/90 transition hover:border-primary/30 hover:bg-white hover:shadow-sm"
+                  >
+                    {item.imageUrl && (
+                      <img
+                        src={item.imageUrl}
+                        alt={name}
+                        className="h-36 w-full object-cover"
+                      />
+                    )}
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="flex items-center justify-between gap-2">
+                        <h5 className="font-bold text-darkText">{name}</h5>
+                        {item.step != null && (
+                          <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold text-accent">
+                            {t.capacitaciones.stepLabel} {item.step}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-2 flex-1 text-xs leading-relaxed text-gray-600">
+                        {fn}
+                      </p>
+                      <p className="mt-3 border-t border-gray-200/70 pt-3 text-[11px] text-primary">
+                        <strong className="font-semibold">
+                          {t.capacitaciones.orgLabel}
+                        </strong>{" "}
+                        {tip}
+                      </p>
                     </div>
-                    <p className="mt-2 flex-1 text-xs leading-relaxed text-gray-600">
-                      {item.function}
-                    </p>
-                    <p className="mt-3 border-t border-gray-200/70 pt-3 text-[11px] text-primary">
-                      <strong className="font-semibold">Organización:</strong>{" "}
-                      {item.organizationTip}
-                    </p>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

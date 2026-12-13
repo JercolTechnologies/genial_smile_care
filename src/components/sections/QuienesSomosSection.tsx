@@ -1,30 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import { ShieldCheck, GraduationCap, HeartHandshake, MapPin } from "lucide-react";
 import { siteConfig } from "@/components/mock/data";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
-const pillars = [
-  {
-    icon: ShieldCheck,
-    title: "Criterio clínico y normativo",
-    description:
-      "Acompañamos a consultorios, clínicas y laboratorios en el cumplimiento real de las resoluciones colombianas y visitas de Secretarías de Salud.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Educación continua 24/7",
-    description:
-      "Facilitamos el acceso a certificaciones obligatorias para vinculación laboral y entrenamiento práctico para auxiliares en salud oral.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Atención cercana y humana",
-    description:
-      "Promovemos hábitos saludables en niños, jóvenes, adultos y adultos mayores, tanto en territorio como a través de consultas online ES / EN.",
-  },
-];
+const pillarIcons = [ShieldCheck, GraduationCap, HeartHandshake] as const;
 
 export default function QuienesSomosSection() {
+  const { t, lang } = useLanguage();
+
   return (
     <section
       id="quienes-somos"
@@ -49,11 +35,13 @@ export default function QuienesSomosSection() {
                 {siteConfig.brandName}
               </h3>
               <p className="mt-2 max-w-sm text-sm text-white/80">
-                {siteConfig.slogan}
+                {lang === "EN"
+                  ? "Training, regulatory compliance, and oral care with clinical judgment."
+                  : siteConfig.slogan}
               </p>
               <span className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white/90">
                 <MapPin className="h-3.5 w-3.5 text-accent" />
-                {siteConfig.location} · Cobertura nacional e internacional
+                {t.quienesSomos.locationBadge}
               </span>
             </div>
           </div>
@@ -61,43 +49,42 @@ export default function QuienesSomosSection() {
           {/* Historia y pilares */}
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-accent shadow-sm ring-1 ring-accent/25">
-              Quiénes somos
+              {t.quienesSomos.badge}
             </span>
             <h2 className="mt-4 text-3xl font-extrabold text-darkText sm:text-4xl">
-              Sabiduría clínica al servicio de tu sonrisa y tu consultorio
+              {t.quienesSomos.title}
             </h2>
             <p className="mt-4 text-gray-600">
-              En <strong>{siteConfig.brandName}</strong> integramos educación
-              continua en salud, consultoría normativa odontológica y promoción
-              y prevención. Nuestro propósito es brindar herramientas claras,
-              accesibles y actualizadas tanto para profesionales y auxiliares
-              como para pacientes y familias.
+              {lang === "EN" ? "At " : "En "}
+              <strong>{siteConfig.brandName}</strong> {t.quienesSomos.body}
             </p>
 
             <div className="mt-7 space-y-4">
-              {pillars.map(({ icon: Icon, title, description }) => (
-                <div
-                  key={title}
-                  className="flex items-start gap-4 rounded-2xl border border-gray-100 bg-white/95 p-4 shadow-sm"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-bold text-darkText">{title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                      {description}
-                    </p>
+              {t.quienesSomos.pillars.map((pillar, idx) => {
+                const Icon = pillarIcons[idx] ?? ShieldCheck;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="flex items-start gap-4 rounded-2xl border border-gray-100 bg-white/95 p-4 shadow-sm"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-darkText">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                        {pillar.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="mt-8">
-              <WhatsAppButton
-                message="Hola Genial Smile Care, me gustaría conocer más sobre ustedes y sus servicios. ¿Me pueden orientar?"
-                size="md"
-              />
+              <WhatsAppButton message={t.quienesSomos.whatsappMsg} size="md" />
             </div>
           </div>
         </div>

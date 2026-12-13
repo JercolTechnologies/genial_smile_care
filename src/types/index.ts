@@ -1,17 +1,21 @@
 export interface IProduct {
   _id: string;
   name: string;
+  nameEn?: string;
   slug: string;
   description: string;
+  descriptionEn?: string;
   image: {
     asset: {
       url: string;
     };
   };
   category: string;
+  categoryEn?: string;
   price?: number;
   currency?: "COP" | "USD";
   usage?: string;
+  usageEn?: string;
 }
 
 export interface IService {
@@ -44,14 +48,18 @@ export interface ICourse {
   _id: string;
   slug: string;
   title: string;
+  titleEn?: string;
   category: "Vinculación Laboral" | "Capacitación Clínica";
   description: string;
+  descriptionEn?: string;
   price: number;
   currency: "COP";
   platformAccess: string;
   durationHours: number;
   resolutionRef?: string;
+  resolutionRefEn?: string;
   topics: string[];
+  topicsEn?: string[];
   icon: string;
   videoUrl?: string;
   imageUrl?: string;
@@ -61,11 +69,17 @@ export interface ICourse {
 export interface IResolution {
   _id: string;
   code: string;
+  codeEn?: string;
   entity: string;
+  entityEn?: string;
   title: string;
+  titleEn?: string;
   appliesTo: ("Consultorios" | "Clínicas" | "Laboratorios Odontológicos")[];
+  appliesToEn?: string[];
   summary: string;
+  summaryEn?: string;
   keyRequirements: string[];
+  keyRequirementsEn?: string[];
 }
 
 export type InstrumentalCategory =
@@ -78,10 +92,13 @@ export type InstrumentalCategory =
 export interface IInstrumental {
   _id: string;
   name: string;
+  nameEn?: string;
   category: InstrumentalCategory;
   step?: number;
   function: string;
+  functionEn?: string;
   organizationTip: string;
+  organizationTipEn?: string;
   imageUrl?: string;
 }
 
@@ -90,8 +107,10 @@ export interface IChecklistRegion {
   level: "Departamental" | "Municipal";
   name: string;
   authority: string;
+  authorityEn?: string;
   status: "Disponible" | "Próximamente";
   items: string[];
+  itemsEn?: string[];
 }
 
 export interface IAuditService {

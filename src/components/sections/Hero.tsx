@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import {
   Sparkles,
@@ -7,19 +9,14 @@ import {
   ArrowRight,
   Clock,
 } from "lucide-react";
-import { siteConfig } from "@/components/mock/data";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
-const HERO_WHATSAPP_MESSAGE =
-  "Hola Genial Smile Care, quisiera recibir orientación sobre sus cursos y servicios.";
-
-const heroStats = [
-  { value: "24/7", label: "Plataforma virtual" },
-  { value: "$19.900", label: "Cursos certificables (COP)" },
-  { value: "ES / EN", label: "Consultas online" },
-];
+const bulletIcons = [GraduationCap, ShieldCheck, Globe] as const;
 
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="inicio"
@@ -30,19 +27,17 @@ export default function Hero() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold text-primary shadow-sm ring-1 ring-primary/20">
             <Sparkles className="h-4 w-4 text-accent" />
-            {siteConfig.platformAvailability} · Cursos desde $19.900 COP
+            {t.hero.badge}
           </span>
 
           <h1 className="mt-6 text-4xl font-extrabold leading-tight text-darkText sm:text-5xl lg:text-6xl">
-            Formación clínica y{" "}
-            <span className="text-primary">respaldo normativo</span> en salud
-            bucal
+            {t.hero.titleStart}{" "}
+            <span className="text-primary">{t.hero.titleHighlight}</span>{" "}
+            {t.hero.titleEnd}
           </h1>
 
           <p className="mt-6 max-w-xl text-lg text-gray-600">
-            {siteConfig.slogan} Cursos de certificación laboral, auditoría
-            interna para consultorios, organización de instrumentales y
-            consultas online en Español e Inglés.
+            {t.hero.subtitle}
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -51,18 +46,18 @@ export default function Hero() {
               className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-colors hover:bg-primary/90"
             >
               <GraduationCap className="h-4 w-4" />
-              Explorar cursos 24/7
+              {t.hero.ctaCourses}
               <ArrowRight className="h-4 w-4" />
             </a>
             <WhatsAppButton
-              message={HERO_WHATSAPP_MESSAGE}
+              message={t.hero.whatsappMessage}
               variant="dark"
               size="lg"
             />
           </div>
 
           <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-gray-200/70 pt-8 sm:gap-6">
-            {heroStats.map((stat) => (
+            {t.hero.stats.map((stat) => (
               <div key={stat.label}>
                 <dt className="text-xl font-extrabold text-primary sm:text-3xl">
                   {stat.value}
@@ -95,36 +90,24 @@ export default function Hero() {
             <div className="relative mt-6">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white/95">
                 <Clock className="h-3.5 w-3.5 text-accent" />
-                Acceso inmediato 24/7 · Colombia e Internacional
+                {t.hero.cardBadge}
               </div>
-              <h2 className="mt-3 text-xl font-bold">
-                Tu aliado en odontología y normativa
-              </h2>
-              <p className="mt-1 text-sm text-white/85">
-                Acompañamos a profesionales, auxiliares, consultorios y
-                pacientes en cada etapa.
-              </p>
+              <h2 className="mt-3 text-xl font-bold">{t.hero.cardTitle}</h2>
+              <p className="mt-1 text-sm text-white/85">{t.hero.cardDesc}</p>
             </div>
 
             <ul className="relative mt-6 space-y-3">
-              <li className="flex items-center gap-3 text-sm">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20">
-                  <GraduationCap className="h-4 w-4" />
-                </span>
-                Certificación laboral y capacitación en instrumentales
-              </li>
-              <li className="flex items-center gap-3 text-sm">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20">
-                  <ShieldCheck className="h-4 w-4" />
-                </span>
-                Auditoría interna para Secretarías de Salud (Res. 3100)
-              </li>
-              <li className="flex items-center gap-3 text-sm">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20">
-                  <Globe className="h-4 w-4" />
-                </span>
-                Consultas odontológicas online en Español e Inglés
-              </li>
+              {t.hero.cardBullets.map((bullet, idx) => {
+                const Icon = bulletIcons[idx] ?? ShieldCheck;
+                return (
+                  <li key={bullet} className="flex items-center gap-3 text-sm">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    {bullet}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
