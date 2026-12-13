@@ -6,8 +6,8 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "cdn.sanity.io",
-        pathname: "/**",
+        hostname: "llgszgbczpvbzadtduot.supabase.co",
+        pathname: "/storage/v1/object/public/**",
       },
     ],
   },

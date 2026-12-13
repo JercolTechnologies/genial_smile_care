@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { mockProducts } from "@/components/mock/data";
+import { getInsumos } from "@/lib/supabase/queries";
 import InsumosCatalog from "@/components/sections/InsumosCatalog";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Insumos de Higiene Oral | Genial Smile Care",
@@ -10,7 +12,9 @@ export const metadata: Metadata = {
     "Guía didáctica sobre insumos e implementos recomendados para el cuidado y la higiene bucal.",
 };
 
-export default function ProductosPage() {
+export default async function ProductosPage() {
+  const insumos = await getInsumos();
+
   return (
     <main className="min-h-screen bg-primary/[0.04] px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -35,7 +39,7 @@ export default function ProductosPage() {
           </p>
         </div>
 
-        <InsumosCatalog items={mockProducts} />
+        <InsumosCatalog items={insumos} />
       </div>
     </main>
   );

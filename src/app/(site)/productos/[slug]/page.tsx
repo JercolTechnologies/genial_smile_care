@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BookOpen, Sparkles, CheckCircle2 } from "lucide-react";
-import { mockProducts } from "@/components/mock/data";
+import { getInsumos } from "@/lib/supabase/queries";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+
+export const dynamic = "force-dynamic";
 
 interface ProductPageProps {
   params: Promise<{
@@ -13,12 +15,16 @@ interface ProductPageProps {
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
 
-  const product = mockProducts.find((item) => item.slug === slug);
+  const allItems = await getInsumos();
+  const product = allItems.find((item) => item.slug === slug);
   if (!product) {
     notFound();
   }
 
-  const related = mockProducts.filter((item) => item._id !== product._id);
+  const related = allItems.filter((item) => item._id !== product._id).slice(0, 3);
+  const hasRealImage =
+    product.image?.asset?.url &&
+    !product.image.asset.url.includes("placeholder");
 
   return (
     <main className="min-h-screen bg-primary/[0.04] px-4 py-16 sm:px-6 lg:px-8">
@@ -33,18 +39,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <article className="mt-6 overflow-hidden rounded-3xl border border-primary/15 bg-white/95 shadow-sm">
           <div className="grid md:grid-cols-2">
-            {/* Imagen / espacio visual listo para Supabase Storage */}
-            <div className="relative flex min-h-[280px] flex-col items-center justify-center bg-gradient-to-br from-primary/15 via-surface to-accent/15 p-10 text-center">
-              <span className="absolute left-5 top-5 rounded-full bg-white/95 px-3.5 py-1 text-xs font-semibold text-primary shadow-sm">
+            <div className="relative flex min-h-[280px] flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-primary/15 via-surface to-accent/15 text-center">
+              <span className="absolute left-5 top-5 z-10 rounded-full bg-white/95 px-3.5 py-1 text-xs font-semibold text-primary shadow-sm">
                 {product.category}
               </span>
-              <Sparkles className="h-20 w-20 text-primary/60" />
-              <span className="mt-4 rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium text-gray-500">
-                Ficha didáctica de higiene oral
-              </span>
+              {hasRealImage ? (
+                <img
+                  src={product.image.asset.url}
+                  alt={product.name}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="p-10">
+                  <Sparkles className="mx-auto h-20 w-20 text-primary/60" />
+                  <span className="mt-4 inline-block rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium text-gray-500">
+                    Ficha didáctica de higiene oral
+                  </span>
+                </div>
+              )}
             </div>
 
-            {/* Contenido didáctico */}
             <div className="flex flex-col justify-between p-8 sm:p-10">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
@@ -82,7 +96,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </article>
 
-        {/* Otros insumos relacionados */}
         {related.length > 0 && (
           <section className="mt-14">
             <h2 className="text-xl font-bold text-darkText">

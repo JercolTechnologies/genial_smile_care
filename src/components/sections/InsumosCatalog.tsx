@@ -50,11 +50,20 @@ export default function InsumosCatalog({ items }: IInsumosCatalogProps) {
             href={`/productos/${item.slug}`}
             className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white/95 shadow-sm transition hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
           >
-            <div className="relative flex h-44 items-center justify-center bg-gradient-to-br from-primary/15 via-surface to-accent/15">
-              <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-primary shadow-sm">
+            <div className="relative flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-primary/15 via-surface to-accent/15">
+              <span className="absolute right-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-primary shadow-sm">
                 {item.category}
               </span>
-              <Sparkles className="h-14 w-14 text-primary/50 transition group-hover:scale-110 group-hover:text-primary" />
+              {item.image?.asset?.url &&
+              !item.image.asset.url.includes("placeholder") ? (
+                <img
+                  src={item.image.asset.url}
+                  alt={item.name}
+                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+              ) : (
+                <Sparkles className="h-14 w-14 text-primary/50 transition group-hover:scale-110 group-hover:text-primary" />
+              )}
             </div>
 
             <div className="flex flex-1 flex-col p-6">

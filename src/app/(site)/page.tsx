@@ -5,15 +5,39 @@ import JornadasSection from "@/components/sections/JornadasSection";
 import ProductosPreview from "@/components/sections/ProductosPreview";
 import ConsultasOnlineSection from "@/components/sections/ConsultasOnlineSection";
 import QuienesSomosSection from "@/components/sections/QuienesSomosSection";
+import {
+  getCursos,
+  getInsumos,
+  getInstrumentales,
+  getChecklistRegions,
+  getResoluciones,
+} from "@/lib/supabase/queries";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [cursos, insumos, instrumentales, checklistRegions, resoluciones] =
+    await Promise.all([
+      getCursos(),
+      getInsumos(),
+      getInstrumentales(),
+      getChecklistRegions(),
+      getResoluciones(),
+    ]);
+
   return (
     <main>
       <Hero />
-      <CapacitacionesSection />
-      <InspeccionSection />
+      <CapacitacionesSection
+        courses={cursos}
+        instrumentales={instrumentales}
+      />
+      <InspeccionSection
+        resolutions={resoluciones}
+        checklistRegions={checklistRegions}
+      />
       <JornadasSection />
-      <ProductosPreview />
+      <ProductosPreview products={insumos} />
       <ConsultasOnlineSection />
       <QuienesSomosSection />
     </main>

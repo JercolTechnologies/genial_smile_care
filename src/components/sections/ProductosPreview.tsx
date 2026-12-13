@@ -1,8 +1,15 @@
 import Link from "next/link";
 import { BookOpen, Sparkles, ArrowRight } from "lucide-react";
 import { mockProducts } from "@/components/mock/data";
+import type { IProduct } from "@/types";
 
-export default function ProductosPreview() {
+interface IProductosPreviewProps {
+  products?: IProduct[];
+}
+
+export default function ProductosPreview({
+  products = mockProducts,
+}: IProductosPreviewProps) {
   return (
     <section
       id="productos"
@@ -31,47 +38,60 @@ export default function ProductosPreview() {
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {mockProducts.map((product) => (
-            <Link
-              key={product._id}
-              href={`/productos/${product.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white/95 shadow-sm transition hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
-            >
-              {/* Encabezado visual didáctico */}
-              <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-primary/15 via-surface to-accent/15">
-                <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-primary shadow-sm">
-                  {product.category}
-                </span>
-                <Sparkles className="h-14 w-14 text-primary/50 transition group-hover:scale-110 group-hover:text-primary" />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-bold text-darkText group-hover:text-primary">
-                  {product.name}
-                </h3>
-                <p className="mt-2 flex-1 text-sm text-gray-600">
-                  {product.description}
-                </p>
-
-                {product.usage && (
-                  <p className="mt-3 rounded-xl bg-surface px-3 py-2 text-xs text-gray-600">
-                    <strong className="font-semibold text-primary">
-                      Uso recomendado:
-                    </strong>{" "}
-                    {product.usage}
-                  </p>
-                )}
-
-                <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4 text-xs font-semibold text-primary">
-                  <span className="inline-flex items-center gap-1.5">
-                    <BookOpen className="h-4 w-4" />
-                    Ficha didáctica
+          {products.slice(0, 4).map((product) => {
+            const hasRealImage =
+              product.image?.asset?.url &&
+              !product.image.asset.url.includes("placeholder");
+            return (
+              <Link
+                key={product._id}
+                href={`/productos/${product.slug}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white/95 shadow-sm transition hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
+              >
+                {/* Encabezado visual didáctico */}
+                <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-primary/15 via-surface to-accent/15">
+                  <span className="absolute right-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-primary shadow-sm">
+                    {product.category}
                   </span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  {hasRealImage ? (
+                    <img
+                      src={product.image.asset.url}
+                      alt={product.name}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <Sparkles className="h-14 w-14 text-primary/50 transition group-hover:scale-110 group-hover:text-primary" />
+                  )}
                 </div>
-              </div>
-            </Link>
-          ))}
+
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-bold text-darkText group-hover:text-primary">
+                    {product.name}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm text-gray-600">
+                    {product.description}
+                  </p>
+
+                  {product.usage && (
+                    <p className="mt-3 rounded-xl bg-surface px-3 py-2 text-xs text-gray-600">
+                      <strong className="font-semibold text-primary">
+                        Uso recomendado:
+                      </strong>{" "}
+                      {product.usage}
+                    </p>
+                  )}
+
+                  <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4 text-xs font-semibold text-primary">
+                    <span className="inline-flex items-center gap-1.5">
+                      <BookOpen className="h-4 w-4" />
+                      Ficha didáctica
+                    </span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

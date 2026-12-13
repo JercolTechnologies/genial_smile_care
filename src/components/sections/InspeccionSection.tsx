@@ -17,23 +17,32 @@ import {
   mockAuditServices,
 } from "@/components/mock/data";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import type { IChecklistRegion, IResolution } from "@/types";
 import type { LucideIcon } from "lucide-react";
+
+interface IInspeccionSectionProps {
+  resolutions?: IResolution[];
+  checklistRegions?: IChecklistRegion[];
+}
 
 const auditIcons: Record<string, LucideIcon> = {
   "clipboard-check": ClipboardCheck,
   users: Users,
 };
 
-export default function InspeccionSection() {
+export default function InspeccionSection({
+  resolutions = mockResolutions,
+  checklistRegions = mockChecklistRegions,
+}: IInspeccionSectionProps) {
   const [activeLevel, setActiveLevel] = useState<"Departamental" | "Municipal">(
     "Departamental"
   );
 
-  const regionsByLevel = mockChecklistRegions.filter(
+  const regionsByLevel = checklistRegions.filter(
     (region) => region.level === activeLevel
   );
   const [selectedRegionId, setSelectedRegionId] = useState<string>(
-    mockChecklistRegions[0]._id
+    checklistRegions[0]?._id ?? ""
   );
 
   const activeRegion =
@@ -41,7 +50,7 @@ export default function InspeccionSection() {
 
   const handleLevelChange = (level: "Departamental" | "Municipal") => {
     setActiveLevel(level);
-    const first = mockChecklistRegions.find((r) => r.level === level);
+    const first = checklistRegions.find((r) => r.level === level);
     if (first) setSelectedRegionId(first._id);
   };
 
@@ -84,7 +93,7 @@ export default function InspeccionSection() {
           </div>
 
           <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {mockResolutions.map((res) => (
+            {resolutions.map((res) => (
               <article
                 key={res._id}
                 className="flex flex-col rounded-2xl border border-gray-100 bg-white/95 p-6 shadow-sm transition hover:border-primary/30 hover:shadow-md"

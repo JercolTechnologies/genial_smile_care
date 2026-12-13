@@ -53,6 +53,8 @@ export interface ICourse {
   resolutionRef?: string;
   topics: string[];
   icon: string;
+  videoUrl?: string;
+  imageUrl?: string;
   featured?: boolean;
 }
 
@@ -80,6 +82,7 @@ export interface IInstrumental {
   step?: number;
   function: string;
   organizationTip: string;
+  imageUrl?: string;
 }
 
 export interface IChecklistRegion {

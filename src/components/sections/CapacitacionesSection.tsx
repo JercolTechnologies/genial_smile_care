@@ -16,8 +16,13 @@ import {
 } from "lucide-react";
 import { mockCourses, mockInstrumentales } from "@/components/mock/data";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import type { InstrumentalCategory } from "@/types";
+import type { ICourse, IInstrumental, InstrumentalCategory } from "@/types";
 import type { LucideIcon } from "lucide-react";
+
+interface ICapacitacionesSectionProps {
+  courses?: ICourse[];
+  instrumentales?: IInstrumental[];
+}
 
 const courseIcons: Record<string, LucideIcon> = {
   shield: ShieldAlert,
@@ -40,18 +45,21 @@ function formatCOP(value: number) {
   return `$${value.toLocaleString("es-CO")}`;
 }
 
-export default function CapacitacionesSection() {
+export default function CapacitacionesSection({
+  courses = mockCourses,
+  instrumentales = mockInstrumentales,
+}: ICapacitacionesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<InstrumentalCategory>(
     "Acabado y Pulido"
   );
 
-  const laborCourses = mockCourses.filter(
+  const laborCourses = courses.filter(
     (course) => course.category === "Vinculación Laboral"
   );
-  const instrumentalCourse = mockCourses.find(
+  const instrumentalCourse = courses.find(
     (course) => course.category === "Capacitación Clínica"
   );
-  const filteredInstrumentales = mockInstrumentales.filter(
+  const filteredInstrumentales = instrumentales.filter(
     (item) => item.category === activeCategory
   );
 
@@ -181,24 +189,35 @@ export default function CapacitacionesSection() {
               />
             </div>
 
-            {/* Contenedor de video demostrativo (listo para insertar video real en Etapa 5) */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-darkText via-darkText to-[#244e4d] p-8 text-white shadow-lg">
-              <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/20" />
-              <div className="relative flex flex-col items-center justify-center py-6 text-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/90 text-white shadow-lg shadow-primary/40">
-                  <PlayCircle className="h-9 w-9" />
-                </span>
-                <p className="mt-4 text-base font-bold">
-                  Video: Instrumentales Odontológicos
-                </p>
-                <p className="mt-1 max-w-xs text-xs text-white/75">
-                  Demostración práctica de organización de bandejas, limpieza,
-                  empaque y esterilización paso a paso.
-                </p>
-                <span className="mt-4 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
-                  Espacio reservado para video oficial
-                </span>
-              </div>
+            {/* Contenedor de video demostrativo (muestra video real de Supabase Storage si existe) */}
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-darkText via-darkText to-[#244e4d] text-white shadow-lg">
+              {instrumentalCourse?.videoUrl ? (
+                <video
+                  src={instrumentalCourse.videoUrl}
+                  controls
+                  playsInline
+                  className="aspect-video w-full object-cover"
+                />
+              ) : (
+                <div className="relative p-8">
+                  <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/20" />
+                  <div className="relative flex flex-col items-center justify-center py-6 text-center">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/90 text-white shadow-lg shadow-primary/40">
+                      <PlayCircle className="h-9 w-9" />
+                    </span>
+                    <p className="mt-4 text-base font-bold">
+                      Video: Instrumentales Odontológicos
+                    </p>
+                    <p className="mt-1 max-w-xs text-xs text-white/75">
+                      Demostración práctica de organización de bandejas,
+                      limpieza, empaque y esterilización paso a paso.
+                    </p>
+                    <span className="mt-4 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
+                      Espacio reservado para video oficial
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -243,23 +262,32 @@ export default function CapacitacionesSection() {
               {filteredInstrumentales.map((item) => (
                 <div
                   key={item._id}
-                  className="flex flex-col rounded-2xl border border-gray-100 bg-surface/90 p-5 transition hover:border-primary/30 hover:bg-white hover:shadow-sm"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-surface/90 transition hover:border-primary/30 hover:bg-white hover:shadow-sm"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <h5 className="font-bold text-darkText">{item.name}</h5>
-                    {item.step != null && (
-                      <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                        Paso {item.step}
-                      </span>
-                    )}
+                  {item.imageUrl && (
+                    <img
+                      src={item.imageUrl}
+                      alt={item.name}
+                      className="h-36 w-full object-cover"
+                    />
+                  )}
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h5 className="font-bold text-darkText">{item.name}</h5>
+                      {item.step != null && (
+                        <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold text-accent">
+                          Paso {item.step}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 flex-1 text-xs leading-relaxed text-gray-600">
+                      {item.function}
+                    </p>
+                    <p className="mt-3 border-t border-gray-200/70 pt-3 text-[11px] text-primary">
+                      <strong className="font-semibold">Organización:</strong>{" "}
+                      {item.organizationTip}
+                    </p>
                   </div>
-                  <p className="mt-2 flex-1 text-xs leading-relaxed text-gray-600">
-                    {item.function}
-                  </p>
-                  <p className="mt-3 border-t border-gray-200/70 pt-3 text-[11px] text-primary">
-                    <strong className="font-semibold">Organización:</strong>{" "}
-                    {item.organizationTip}
-                  </p>
                 </div>
               ))}
             </div>
