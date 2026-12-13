@@ -7,7 +7,7 @@
 
 ## Reglas de Trabajo Obligatorias
 1. **Modo Incremental:** Trabajar componente por componente, sin construir múltiples páginas a la vez salvo indicación explícita.
-2. **Prohibido tocar Backend en Fase 1:** No instalar ni configurar SDKs de Sanity hasta que el esqueleto visual sea aprobado. Usar los datos estáticos de `src/components/mock/`. Cuando se conecte Sanity en Fase 2, reemplazar `src/components/mock/` por consultas reales.
+2. **Separación de Fases (Frontend → Supabase + `/admin`):** En Fase 1 usar datos estáticos de `src/components/mock/`. En Fase 2 (ver `ADR-004`) reemplazar `src/components/mock/` por consultas a **Supabase** (PostgreSQL + Storage + Auth/RLS en cuenta propia de la clienta) y panel administrador en `/admin`. No usar Sanity.
 3. **Estilos Obligatorios (Paleta Institucional):**
    - Primario (`primary`): `#48A9A6`
    - Acento / Gold (`accent`): `#D4AF37`

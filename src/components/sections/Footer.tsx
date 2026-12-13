@@ -129,17 +129,26 @@ export default function Footer() {
             © {new Date().getFullYear()} Genial Smile Care · Todos los derechos
             reservados.
           </p>
-          <p>
-            Desarrollado por{" "}
-            <a
-              href="https://jercoltechweb.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-white/80 underline-offset-4 transition-colors hover:text-accent hover:underline"
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link
+              href="/politica-de-privacidad"
+              className="transition-colors hover:text-accent"
             >
-              Jercol Technologies
-            </a>
-          </p>
+              Política de privacidad
+            </Link>
+            <span className="text-white/25">·</span>
+            <p>
+              Desarrollado por{" "}
+              <a
+                href="https://jercoltechweb.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-white/80 underline-offset-4 transition-colors hover:text-accent hover:underline"
+              >
+                Jercol Technologies
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

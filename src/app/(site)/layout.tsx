@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import ChatWidget from "@/components/ui/ChatWidget";
 
 export default function SiteLayout({
   children,
@@ -26,6 +27,7 @@ export default function SiteLayout({
       <Navbar />
       <div className="relative z-10 flex-1">{children}</div>
       <Footer />
+      <ChatWidget />
     </div>
   );
 }

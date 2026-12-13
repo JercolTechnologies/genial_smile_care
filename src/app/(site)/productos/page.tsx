@@ -1,16 +1,41 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { mockProducts } from "@/components/mock/data";
+import InsumosCatalog from "@/components/sections/InsumosCatalog";
+
+export const metadata: Metadata = {
+  title: "Insumos de Higiene Oral | Genial Smile Care",
+  description:
+    "Guía didáctica sobre insumos e implementos recomendados para el cuidado y la higiene bucal.",
+};
+
 export default function ProductosPage() {
   return (
-    <main className="min-h-screen py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8">Nuestros Productos y Servicios</h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* TODO: Renderizar productos desde Sanity */}
-          <div className="p-6 border rounded-lg shadow-sm">
-            <div className="h-48 bg-gray-200 rounded mb-4" />
-            <h3 className="font-semibold mb-2">Producto Ejemplo</h3>
-            <p className="text-gray-600 text-sm">Descripción del producto</p>
-          </div>
+    <main className="min-h-screen bg-primary/[0.04] px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <Link
+          href="/#productos"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-[#3c918e]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Volver al inicio
+        </Link>
+
+        <div className="mt-6 max-w-3xl">
+          <span className="inline-flex items-center rounded-full bg-white/95 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-accent shadow-sm ring-1 ring-accent/25">
+            Insumos de Higiene Oral · Uso Didáctico
+          </span>
+          <h1 className="mt-4 text-3xl font-extrabold text-darkText sm:text-4xl">
+            Guía didáctica de insumos de higiene oral
+          </h1>
+          <p className="mt-3 text-gray-600">
+            Explora nuestras fichas educativas sobre los implementos esenciales
+            para una correcta higiene bucal en niños, jóvenes y adultos.
+          </p>
         </div>
+
+        <InsumosCatalog items={mockProducts} />
       </div>
     </main>
   );
