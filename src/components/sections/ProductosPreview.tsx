@@ -1,60 +1,76 @@
-import { Package, ShoppingBag, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Sparkles, ArrowRight } from "lucide-react";
 import { mockProducts } from "@/components/mock/data";
 
 export default function ProductosPreview() {
   return (
-    <section id="productos" className="bg-surface px-4 py-20 sm:px-6 lg:px-8">
+    <section
+      id="productos"
+      className="scroll-mt-16 bg-primary/[0.04] px-4 py-20 sm:px-6 lg:px-8"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-accent">
-              Productos
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-accent shadow-sm ring-1 ring-accent/25">
+              Insumos de Higiene Oral · Guía Didáctica
             </span>
-            <h2 className="mt-3 text-3xl font-extrabold text-darkText sm:text-4xl">
-              Productos para tu cuidado oral
+            <h2 className="mt-4 text-3xl font-extrabold text-darkText sm:text-4xl">
+              Conoce los insumos clave para el cuidado oral
             </h2>
             <p className="mt-4 text-gray-600">
-              Selección de productos de higiene bucal recomendados por nuestro
-              equipo profesional.
+              Material educativo sobre implementos e insumos recomendados para
+              una correcta higiene bucal en cada etapa.
             </p>
           </div>
-          <a
+          <Link
             href="/productos"
             className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-3"
           >
-            Ver todos los productos <ArrowRight className="h-4 w-4" />
-          </a>
+            Ver guía completa <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {mockProducts.map((product) => (
-            <article
+            <Link
               key={product._id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              href={`/productos/${product.slug}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white/95 shadow-sm transition hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
             >
-              {/* Imagen placeholder */}
-              <div className="relative flex h-44 items-center justify-center bg-gradient-to-br from-primary/15 via-surface to-accent/15">
-                <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-primary shadow-sm">
+              {/* Encabezado visual didáctico */}
+              <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-primary/15 via-surface to-accent/15">
+                <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-primary shadow-sm">
                   {product.category}
                 </span>
-                <Package className="h-16 w-16 text-primary/50 transition group-hover:scale-110 group-hover:text-primary" />
+                <Sparkles className="h-14 w-14 text-primary/50 transition group-hover:scale-110 group-hover:text-primary" />
               </div>
 
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-bold text-darkText">{product.name}</h3>
+                <h3 className="font-bold text-darkText group-hover:text-primary">
+                  {product.name}
+                </h3>
                 <p className="mt-2 flex-1 text-sm text-gray-600">
                   {product.description}
                 </p>
-                <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
-                  <span className="text-lg font-extrabold text-primary">
-                    {product.price != null ? `$${product.price}` : "Consultar"}
+
+                {product.usage && (
+                  <p className="mt-3 rounded-xl bg-surface px-3 py-2 text-xs text-gray-600">
+                    <strong className="font-semibold text-primary">
+                      Uso recomendado:
+                    </strong>{" "}
+                    {product.usage}
+                  </p>
+                )}
+
+                <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4 text-xs font-semibold text-primary">
+                  <span className="inline-flex items-center gap-1.5">
+                    <BookOpen className="h-4 w-4" />
+                    Ficha didáctica
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-400 transition group-hover:text-primary">
-                    <ShoppingBag className="h-4 w-4" /> Ver más
-                  </span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

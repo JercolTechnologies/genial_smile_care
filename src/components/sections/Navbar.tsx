@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   Menu,
   X,
-  Phone,
   ChevronDown,
   Globe,
   GraduationCap,
@@ -15,6 +14,10 @@ import {
   HeartHandshake,
   Laptop,
 } from "lucide-react";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
+
+const NAVBAR_WHATSAPP_MESSAGE =
+  "Hola Genial Smile Care, vengo desde la página web y me gustaría recibir más información.";
 
 const serviceItems = [
   {
@@ -100,12 +103,12 @@ export default function Navbar() {
           className="flex shrink-0 items-center gap-2.5"
         >
           <Image
-            src="/images/logo-genial-smile-care.png"
-            alt="Logo de Genial Smile Care"
-            width={400}
-            height={460}
+            src="/images/isotipo-buho.png"
+            alt="Isotipo de Genial Smile Care"
+            width={496}
+            height={700}
             priority
-            className="h-10 w-auto logo-accent"
+            className="h-11 w-auto drop-shadow-[0_1px_2px_rgba(30,41,59,0.28)]"
           />
           <span className="text-lg font-bold tracking-tight text-darkText">
             Genial Smile Care
@@ -191,7 +194,7 @@ export default function Navbar() {
               href="/#productos"
               className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
             >
-              Productos
+              Insumos
             </Link>
           </li>
 
@@ -207,13 +210,7 @@ export default function Navbar() {
 
         {/* Acciones derecha desktop: CTA + selector ES/EN */}
         <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href="/#contacto"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-primary/25 transition-colors hover:bg-primary/90"
-          >
-            <Phone className="h-4 w-4" />
-            Contáctanos
-          </Link>
+          <WhatsAppButton message={NAVBAR_WHATSAPP_MESSAGE} size="md" />
 
           <div
             role="group"
@@ -321,7 +318,7 @@ export default function Navbar() {
                 onClick={closeAll}
                 className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
               >
-                Productos
+                Insumos
               </Link>
             </li>
 
@@ -338,14 +335,11 @@ export default function Navbar() {
 
           {/* CTA + Idioma móvil */}
           <div className="mt-4 flex flex-col gap-3 border-t border-gray-100 pt-4">
-            <Link
-              href="/#contacto"
+            <WhatsAppButton
+              message={NAVBAR_WHATSAPP_MESSAGE}
+              fullWidth
               onClick={closeAll}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
-            >
-              <Phone className="h-4 w-4" />
-              Contáctanos
-            </Link>
+            />
 
             <div className="flex items-center justify-between px-1">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500">

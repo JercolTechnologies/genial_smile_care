@@ -4,7 +4,7 @@ import { Phone, Mail, MapPin } from "lucide-react";
 
 const serviceLinks = [
   { label: "Capacitaciones y Cursos", href: "/#capacitaciones" },
-  { label: "Inspección y Auditoría", href: "/#inspeccion" },
+  { label: "Inspección y Auditoría", href: "/#auditoria" },
   { label: "Promoción y Prevención", href: "/#jornadas" },
   { label: "Insumos de Higiene Oral", href: "/#productos" },
 ] as const;
@@ -44,18 +44,18 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer id="contacto" className="bg-darkText text-white">
+    <footer id="contacto" className="relative z-10 bg-darkText text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           {/* Marca */}
           <div>
             <Link href="/#inicio" className="flex items-center gap-2.5">
               <Image
-                src="/images/logo-genial-smile-care.png"
-                alt="Logo de Genial Smile Care"
-                width={400}
-                height={460}
-                className="h-11 w-auto logo-accent"
+                src="/images/isotipo-buho.png"
+                alt="Isotipo de Genial Smile Care"
+                width={496}
+                height={700}
+                className="h-12 w-auto drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
               />
               <span className="text-lg font-bold">Genial Smile Care</span>
             </Link>

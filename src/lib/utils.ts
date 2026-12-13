@@ -1,5 +1,12 @@
+import { siteConfig } from "@/components/mock/data";
+
 export function cn(...classes: (string | undefined | null | false)[]): string {
   return classes.filter(Boolean).join(" ");
+}
+
+export function getWhatsAppUrl(message: string): string {
+  const cleanNumber = siteConfig.whatsappNumber.replace(/\D/g, "");
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 
 export function formatDate(date: string): string {
