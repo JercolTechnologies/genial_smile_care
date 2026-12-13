@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -39,6 +40,8 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { t } = useLanguage();
 
   return (
@@ -47,16 +50,29 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           {/* Marca */}
           <div>
-            <Link href="/#inicio" className="flex items-center gap-2.5">
-              <Image
-                src="/images/isotipo-buho.png"
-                alt="Isotipo de Genial Smile Care"
-                width={496}
-                height={700}
-                className="h-12 w-auto drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
-              />
-              <span className="text-lg font-bold">Genial Smile Care</span>
-            </Link>
+            {isHome ? (
+              <a href="#inicio" className="flex items-center gap-2.5">
+                <Image
+                  src="/images/isotipo-buho.png"
+                  alt="Isotipo de Genial Smile Care"
+                  width={496}
+                  height={700}
+                  className="h-12 w-auto drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+                />
+                <span className="text-lg font-bold">Genial Smile Care</span>
+              </a>
+            ) : (
+              <Link href="/#inicio" className="flex items-center gap-2.5">
+                <Image
+                  src="/images/isotipo-buho.png"
+                  alt="Isotipo de Genial Smile Care"
+                  width={496}
+                  height={700}
+                  className="h-12 w-auto drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+                />
+                <span className="text-lg font-bold">Genial Smile Care</span>
+              </Link>
+            )}
             <p className="mt-4 max-w-sm text-sm text-white/70">
               {t.footer.tagline}
             </p>
@@ -84,12 +100,21 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">
               {t.footer.services.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="transition-colors hover:text-accent"
-                  >
-                    {link.label}
-                  </Link>
+                  {isHome ? (
+                    <a
+                      href={link.href.slice(1)}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

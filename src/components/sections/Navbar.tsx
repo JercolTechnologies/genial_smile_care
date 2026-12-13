@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Menu,
   X,
@@ -26,6 +27,8 @@ const serviceIcons = [
 ] as const;
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { lang, setLang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -70,33 +73,62 @@ export default function Navbar() {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
         {/* Logo */}
-        <Link
-          href="/#inicio"
-          onClick={closeAll}
-          className="flex shrink-0 items-center gap-2.5"
-        >
-          <Image
-            src="/images/isotipo-buho.png"
-            alt="Isotipo de Genial Smile Care"
-            width={496}
-            height={700}
-            priority
-            className="h-11 w-auto drop-shadow-[0_1px_2px_rgba(30,41,59,0.28)]"
-          />
-          <span className="text-lg font-bold tracking-tight text-darkText">
-            Genial Smile Care
-          </span>
-        </Link>
+        {isHome ? (
+          <a
+            href="#inicio"
+            onClick={closeAll}
+            className="flex shrink-0 items-center gap-2.5"
+          >
+            <Image
+              src="/images/isotipo-buho.png"
+              alt="Isotipo de Genial Smile Care"
+              width={496}
+              height={700}
+              priority
+              className="h-11 w-auto drop-shadow-[0_1px_2px_rgba(30,41,59,0.28)]"
+            />
+            <span className="text-lg font-bold tracking-tight text-darkText">
+              Genial Smile Care
+            </span>
+          </a>
+        ) : (
+          <Link
+            href="/#inicio"
+            onClick={closeAll}
+            className="flex shrink-0 items-center gap-2.5"
+          >
+            <Image
+              src="/images/isotipo-buho.png"
+              alt="Isotipo de Genial Smile Care"
+              width={496}
+              height={700}
+              priority
+              className="h-11 w-auto drop-shadow-[0_1px_2px_rgba(30,41,59,0.28)]"
+            />
+            <span className="text-lg font-bold tracking-tight text-darkText">
+              Genial Smile Care
+            </span>
+          </Link>
+        )}
 
         {/* Menú desktop */}
         <ul className="hidden items-center gap-7 lg:flex">
           <li>
-            <Link
-              href="/#inicio"
-              className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
-            >
-              {t.nav.inicio}
-            </Link>
+            {isHome ? (
+              <a
+                href="#inicio"
+                className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
+              >
+                {t.nav.inicio}
+              </a>
+            ) : (
+              <Link
+                href="/#inicio"
+                className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
+              >
+                {t.nav.inicio}
+              </Link>
+            )}
           </li>
 
           {/* Desplegable de Servicios (hover + click + Escape) */}
@@ -135,14 +167,8 @@ export default function Navbar() {
                 <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white p-2 shadow-xl shadow-darkText/10 ring-1 ring-black/5">
                   {t.nav.services.map((item, idx) => {
                     const Icon = serviceIcons[idx] ?? GraduationCap;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        role="menuitem"
-                        onClick={closeAll}
-                        className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-surface"
-                      >
+                    const content = (
+                      <>
                         <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                           <Icon className="h-4 w-4" />
                         </span>
@@ -154,6 +180,27 @@ export default function Navbar() {
                             {item.description}
                           </span>
                         </span>
+                      </>
+                    );
+                    return isHome ? (
+                      <a
+                        key={item.href}
+                        href={item.href.slice(1)}
+                        role="menuitem"
+                        onClick={closeAll}
+                        className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-surface"
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={closeAll}
+                        className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-surface"
+                      >
+                        {content}
                       </Link>
                     );
                   })}
@@ -163,21 +210,39 @@ export default function Navbar() {
           </li>
 
           <li>
-            <Link
-              href="/#productos"
-              className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
-            >
-              {t.nav.insumos}
-            </Link>
+            {isHome ? (
+              <a
+                href="#productos"
+                className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
+              >
+                {t.nav.insumos}
+              </a>
+            ) : (
+              <Link
+                href="/#productos"
+                className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
+              >
+                {t.nav.insumos}
+              </Link>
+            )}
           </li>
 
           <li>
-            <Link
-              href="/#quienes-somos"
-              className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
-            >
-              {t.nav.quienesSomos}
-            </Link>
+            {isHome ? (
+              <a
+                href="#quienes-somos"
+                className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
+              >
+                {t.nav.quienesSomos}
+              </a>
+            ) : (
+              <Link
+                href="/#quienes-somos"
+                className="text-sm font-medium text-gray-600 transition-colors hover:text-primary"
+              >
+                {t.nav.quienesSomos}
+              </Link>
+            )}
           </li>
         </ul>
 
@@ -232,13 +297,23 @@ export default function Navbar() {
         <div className="border-t border-gray-100 bg-white px-4 pb-6 pt-3 shadow-lg lg:hidden">
           <ul className="flex flex-col gap-1">
             <li>
-              <Link
-                href="/#inicio"
-                onClick={closeAll}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
-              >
-                {t.nav.inicio}
-              </Link>
+              {isHome ? (
+                <a
+                  href="#inicio"
+                  onClick={closeAll}
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
+                >
+                  {t.nav.inicio}
+                </a>
+              ) : (
+                <Link
+                  href="/#inicio"
+                  onClick={closeAll}
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
+                >
+                  {t.nav.inicio}
+                </Link>
+              )}
             </li>
 
             {/* Acordeón Servicios en móvil */}
@@ -261,23 +336,38 @@ export default function Navbar() {
                 <ul className="mt-1 space-y-1 border-l-2 border-primary/20 pl-3">
                   {t.nav.services.map((item, idx) => {
                     const Icon = serviceIcons[idx] ?? GraduationCap;
+                    const content = (
+                      <>
+                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <span>
+                          <span className="block text-sm font-semibold text-darkText">
+                            {item.label}
+                          </span>
+                          <span className="block text-xs text-gray-500">
+                            {item.description}
+                          </span>
+                        </span>
+                      </>
+                    );
                     return (
                       <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={closeAll}
-                          className="flex items-start gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface"
-                        >
-                          <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                          <span>
-                            <span className="block text-sm font-semibold text-darkText">
-                              {item.label}
-                            </span>
-                            <span className="block text-xs text-gray-500">
-                              {item.description}
-                            </span>
-                          </span>
-                        </Link>
+                        {isHome ? (
+                          <a
+                            href={item.href.slice(1)}
+                            onClick={closeAll}
+                            className="flex items-start gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface"
+                          >
+                            {content}
+                          </a>
+                        ) : (
+                          <Link
+                            href={item.href}
+                            onClick={closeAll}
+                            className="flex items-start gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface"
+                          >
+                            {content}
+                          </Link>
+                        )}
                       </li>
                     );
                   })}
@@ -286,23 +376,43 @@ export default function Navbar() {
             </li>
 
             <li>
-              <Link
-                href="/#productos"
-                onClick={closeAll}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
-              >
-                {t.nav.insumos}
-              </Link>
+              {isHome ? (
+                <a
+                  href="#productos"
+                  onClick={closeAll}
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
+                >
+                  {t.nav.insumos}
+                </a>
+              ) : (
+                <Link
+                  href="/#productos"
+                  onClick={closeAll}
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
+                >
+                  {t.nav.insumos}
+                </Link>
+              )}
             </li>
 
             <li>
-              <Link
-                href="/#quienes-somos"
-                onClick={closeAll}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
-              >
-                {t.nav.quienesSomos}
-              </Link>
+              {isHome ? (
+                <a
+                  href="#quienes-somos"
+                  onClick={closeAll}
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
+                >
+                  {t.nav.quienesSomos}
+                </a>
+              ) : (
+                <Link
+                  href="/#quienes-somos"
+                  onClick={closeAll}
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-surface hover:text-primary"
+                >
+                  {t.nav.quienesSomos}
+                </Link>
+              )}
             </li>
           </ul>
 

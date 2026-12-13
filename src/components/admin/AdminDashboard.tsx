@@ -316,10 +316,9 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
         usage: insUsage.trim() || null,
       });
 
-      const payload = {
+      const basePayload = {
         name: insName.trim(),
         name_en: (translated?.name as string | null) ?? null,
-        slug: slugify(insName.trim()),
         category: insCategory.trim() || "Cuidado Oral",
         category_en: (translated?.category as string | null) ?? null,
         description: insDescription.trim(),
@@ -331,8 +330,13 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
       };
 
       const { error } = editingId
-        ? await supabase.from("insumos").update(payload).eq("id", editingId)
-        : await supabase.from("insumos").insert(payload);
+        ? await supabase
+            .from("insumos")
+            .update(basePayload)
+            .eq("id", editingId)
+        : await supabase
+            .from("insumos")
+            .insert({ ...basePayload, slug: slugify(insName.trim()) });
 
       if (error) {
         notify("err", `Error guardando insumo: ${error.message}`);
@@ -369,10 +373,9 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
         topics,
       });
 
-      const payload = {
+      const basePayload = {
         title: curTitle.trim(),
         title_en: (translated?.title as string | null) ?? null,
-        slug: slugify(curTitle.trim()),
         category: curCategory,
         price: Number(curPrice) || 19900,
         duration_hours: Number(curHours) || 20,
@@ -390,8 +393,13 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
       };
 
       const { error } = editingId
-        ? await supabase.from("cursos").update(payload).eq("id", editingId)
-        : await supabase.from("cursos").insert(payload);
+        ? await supabase
+            .from("cursos")
+            .update(basePayload)
+            .eq("id", editingId)
+        : await supabase
+            .from("cursos")
+            .insert({ ...basePayload, slug: slugify(curTitle.trim()) });
 
       if (error) {
         notify("err", `Error guardando curso: ${error.message}`);
