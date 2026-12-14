@@ -61,11 +61,13 @@ export default function ProductosPreview({
                     {category}
                   </span>
                   {hasRealImage ? (
-                    <img
-                      src={product.image.asset.url}
-                      alt={name}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
+                    <div className="flex h-full w-full items-center justify-center bg-white p-3">
+                      <img
+                        src={product.image.asset.url}
+                        alt={name}
+                        className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
                   ) : (
                     <Sparkles className="h-14 w-14 text-primary/50 transition group-hover:scale-110 group-hover:text-primary" />
                   )}

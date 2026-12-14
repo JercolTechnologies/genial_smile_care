@@ -268,48 +268,77 @@ export default function CapacitacionesSection({
               })}
             </div>
 
-            {/* Fichas visuales de instrumentales */}
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredInstrumentales.map((item) => {
-                const name = (isEn && item.nameEn) || item.name;
-                const fn = (isEn && item.functionEn) || item.function;
-                const tip =
-                  (isEn && item.organizationTipEn) || item.organizationTip;
-                return (
-                  <div
-                    key={item._id}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-surface/90 transition hover:border-primary/30 hover:bg-white hover:shadow-sm"
-                  >
-                    {item.imageUrl && (
-                      <img
-                        src={item.imageUrl}
-                        alt={name}
-                        className="h-36 w-full object-cover"
-                      />
-                    )}
-                    <div className="flex flex-1 flex-col p-5">
-                      <div className="flex items-center justify-between gap-2">
-                        <h5 className="font-bold text-darkText">{name}</h5>
-                        {item.step != null && (
-                          <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                            {t.capacitaciones.stepLabel} {item.step}
-                          </span>
-                        )}
+            {/* Fichas visuales de instrumentales o estado vacío */}
+            {filteredInstrumentales.length === 0 ? (
+              <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-primary/25 bg-surface/80 px-6 py-10 text-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  <Wrench className="h-6 w-6" />
+                </span>
+                <p className="mt-3 text-sm font-bold text-darkText">
+                  {isEn
+                    ? "Instrument sheets coming soon for this category"
+                    : "Próximamente publicaremos las fichas de esta categoría"}
+                </p>
+                <p className="mt-1 max-w-md text-xs text-gray-500">
+                  {isEn
+                    ? "We are updating the visual guide for this group. Message us if you need training or tray lists right away."
+                    : "Estamos cargando el material visual de este grupo. Si necesitas la lista o capacitación ahora mismo, escríbenos."}
+                </p>
+                <WhatsAppButton
+                  message={
+                    isEn
+                      ? `Hello Genial Smile Care, I would like information about dental instruments in the "${t.capacitaciones.categories[activeCategory] ?? activeCategory}" category.`
+                      : `Hola Genial Smile Care, me gustaría recibir información sobre los instrumentales de la categoría "${activeCategory}".`
+                  }
+                  size="sm"
+                  className="mt-4"
+                />
+              </div>
+            ) : (
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {filteredInstrumentales.map((item) => {
+                  const name = (isEn && item.nameEn) || item.name;
+                  const fn = (isEn && item.functionEn) || item.function;
+                  const tip =
+                    (isEn && item.organizationTipEn) || item.organizationTip;
+                  return (
+                    <div
+                      key={item._id}
+                      className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-surface/90 transition hover:border-primary/30 hover:bg-white hover:shadow-sm"
+                    >
+                      {item.imageUrl && (
+                        <div className="flex h-48 w-full items-center justify-center border-b border-gray-100 bg-white p-3">
+                          <img
+                            src={item.imageUrl}
+                            alt={name}
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+                      )}
+                      <div className="flex flex-1 flex-col p-5">
+                        <div className="flex items-center justify-between gap-2">
+                          <h5 className="font-bold text-darkText">{name}</h5>
+                          {item.step != null && (
+                            <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold text-accent">
+                              {t.capacitaciones.stepLabel} {item.step}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-2 flex-1 text-xs leading-relaxed text-gray-600">
+                          {fn}
+                        </p>
+                        <p className="mt-3 border-t border-gray-200/70 pt-3 text-[11px] text-primary">
+                          <strong className="font-semibold">
+                            {t.capacitaciones.orgLabel}
+                          </strong>{" "}
+                          {tip}
+                        </p>
                       </div>
-                      <p className="mt-2 flex-1 text-xs leading-relaxed text-gray-600">
-                        {fn}
-                      </p>
-                      <p className="mt-3 border-t border-gray-200/70 pt-3 text-[11px] text-primary">
-                        <strong className="font-semibold">
-                          {t.capacitaciones.orgLabel}
-                        </strong>{" "}
-                        {tip}
-                      </p>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       </div>

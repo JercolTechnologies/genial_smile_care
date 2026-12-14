@@ -99,6 +99,7 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
   const [cursos, setCursos] = useState<ICursoRow[]>([]);
   const [instrumentales, setInstrumentales] = useState<IInstrumentalRow[]>([]);
   const [checklists, setChecklists] = useState<IChecklistRow[]>([]);
+  const [instFilterCategory, setInstFilterCategory] = useState<string>("ALL");
 
   // Form states
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -1315,68 +1316,124 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
                   </div>
                 ))}
 
-              {activeTab === "instrumentales" &&
-                instrumentales.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between gap-4 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      {item.image_url ? (
-                        <img
-                          src={item.image_url}
-                          alt={item.name}
-                          className="h-12 w-12 shrink-0 rounded-xl border object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                          <Wrench className="h-5 w-5" />
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-darkText">
-                          {item.name}
-                          {item.step != null ? ` (Paso ${item.step})` : ""}
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          {item.category} ·{" "}
-                          {item.is_active ? "Visible" : "Oculto"}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEditingId(item.id);
-                          setInstName(item.name);
-                          setInstCategory(item.category);
-                          setInstStep(
-                            item.step != null ? String(item.step) : ""
-                          );
-                          setInstFunction(item.function);
-                          setInstTip(item.organization_tip);
-                          setInstImageUrl(item.image_url ?? "");
-                          setInstActive(item.is_active);
-                        }}
-                        aria-label="Editar"
-                        className="rounded-lg p-2 text-gray-500 hover:bg-surface hover:text-primary"
-                      >
-                        <Edit3 className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleDelete("instrumentales", item.id, item.name)
-                        }
-                        aria-label="Eliminar"
-                        className="rounded-lg p-2 text-gray-500 hover:bg-red-50 hover:text-red-600"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
+              {activeTab === "instrumentales" && (
+                <>
+                  {/* Filtro por categoría en columna derecha */}
+                  <div className="flex flex-col gap-2 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                    <label
+                      htmlFor="inst-filter-category"
+                      className="text-xs font-bold text-darkText"
+                    >
+                      Filtrar por categoría
+                    </label>
+                    <select
+                      id="inst-filter-category"
+                      value={instFilterCategory}
+                      onChange={(e) => setInstFilterCategory(e.target.value)}
+                      className="rounded-xl border border-gray-200 bg-surface px-3 py-2 text-xs font-medium text-darkText outline-none focus:border-primary focus:bg-white"
+                    >
+                      <option value="ALL">
+                        Todas las categorías ({instrumentales.length})
+                      </option>
+                      {INSTRUMENTAL_CATEGORIES.map((cat) => {
+                        const count = instrumentales.filter(
+                          (i) => i.category === cat
+                        ).length;
+                        return (
+                          <option key={cat} value={cat}>
+                            {cat} ({count})
+                          </option>
+                        );
+                      })}
+                    </select>
                   </div>
-                ))}
+
+                  {instrumentales.filter(
+                    (i) =>
+                      instFilterCategory === "ALL" ||
+                      i.category === instFilterCategory
+                  ).length === 0 ? (
+                    <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-8 text-center text-xs text-gray-500">
+                      No hay instrumentales registrados en{" "}
+                      <strong>{instFilterCategory}</strong> todavía.
+                    </div>
+                  ) : (
+                    instrumentales
+                      .filter(
+                        (i) =>
+                          instFilterCategory === "ALL" ||
+                          i.category === instFilterCategory
+                      )
+                      .map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center justify-between gap-4 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm"
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            {item.image_url ? (
+                              <img
+                                src={item.image_url}
+                                alt={item.name}
+                                className="h-12 w-12 shrink-0 rounded-xl border bg-white object-contain p-0.5"
+                              />
+                            ) : (
+                              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                <Wrench className="h-5 w-5" />
+                              </div>
+                            )}
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-bold text-darkText">
+                                {item.name}
+                                {item.step != null
+                                  ? ` (Paso ${item.step})`
+                                  : ""}
+                              </p>
+                              <p className="text-xs text-gray-500">
+                                {item.category} ·{" "}
+                                {item.is_active ? "Visible" : "Oculto"}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingId(item.id);
+                                setInstName(item.name);
+                                setInstCategory(item.category);
+                                setInstStep(
+                                  item.step != null ? String(item.step) : ""
+                                );
+                                setInstFunction(item.function);
+                                setInstTip(item.organization_tip);
+                                setInstImageUrl(item.image_url ?? "");
+                                setInstActive(item.is_active);
+                              }}
+                              aria-label="Editar"
+                              className="rounded-lg p-2 text-gray-500 hover:bg-surface hover:text-primary"
+                            >
+                              <Edit3 className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleDelete(
+                                  "instrumentales",
+                                  item.id,
+                                  item.name
+                                )
+                              }
+                              aria-label="Eliminar"
+                              className="rounded-lg p-2 text-gray-500 hover:bg-red-50 hover:text-red-600"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                  )}
+                </>
+              )}
 
               {activeTab === "checklist" &&
                 checklists.map((item) => (

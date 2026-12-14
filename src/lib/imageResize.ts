@@ -54,42 +54,25 @@ export async function resizeImageToStandard(
     throw new Error("No se pudo inicializar el contexto de imagen en el navegador.");
   }
 
-  // Fondo blanco limpio para PNGs con transparencia antes de recortar
+  // Fondo blanco limpio para fotos de producto/instrumental sin deformar ni cortar puntas
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(0, 0, preset.width, preset.height);
 
-  // Cálculo de recorte centrado (object-cover) para no deformar la foto
-  const srcRatio = bitmap.width / bitmap.height;
-  const dstRatio = preset.width / preset.height;
+  // Modo contain con margen de respiro (4%) para que nunca se recorten puntas ni mangos
+  const padX = Math.round(preset.width * 0.04);
+  const padY = Math.round(preset.height * 0.04);
+  const maxW = preset.width - padX * 2;
+  const maxH = preset.height - padY * 2;
 
-  let sx = 0;
-  let sy = 0;
-  let sWidth = bitmap.width;
-  let sHeight = bitmap.height;
-
-  if (srcRatio > dstRatio) {
-    // Imagen más ancha: recortar lados
-    sWidth = bitmap.height * dstRatio;
-    sx = (bitmap.width - sWidth) / 2;
-  } else {
-    // Imagen más alta: recortar arriba/abajo
-    sHeight = bitmap.width / dstRatio;
-    sy = (bitmap.height - sHeight) / 2;
-  }
+  const scale = Math.min(maxW / bitmap.width, maxH / bitmap.height);
+  const drawW = Math.round(bitmap.width * scale);
+  const drawH = Math.round(bitmap.height * scale);
+  const dx = Math.round((preset.width - drawW) / 2);
+  const dy = Math.round((preset.height - drawH) / 2);
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(
-    bitmap,
-    sx,
-    sy,
-    sWidth,
-    sHeight,
-    0,
-    0,
-    preset.width,
-    preset.height
-  );
+  ctx.drawImage(bitmap, 0, 0, bitmap.width, bitmap.height, dx, dy, drawW, drawH);
 
   const webpBlob = await canvasToBlob(canvas, "image/webp", preset.quality);
   if (webpBlob && webpBlob.type === "image/webp") {

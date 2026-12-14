@@ -44,11 +44,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {product.category}
               </span>
               {hasRealImage ? (
-                <img
-                  src={product.image.asset.url}
-                  alt={product.name}
-                  className="h-full w-full object-cover"
-                />
+                <div className="flex h-full w-full items-center justify-center bg-white p-6">
+                  <img
+                    src={product.image.asset.url}
+                    alt={product.name}
+                    className="max-h-80 w-full object-contain"
+                  />
+                </div>
               ) : (
                 <div className="p-10">
                   <Sparkles className="mx-auto h-20 w-20 text-primary/60" />
