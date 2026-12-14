@@ -2,6 +2,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import ChatWidget from "@/components/ui/ChatWidget";
+import PrivacyNoticeModal from "@/components/ui/PrivacyNoticeModal";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 
 export default function SiteLayout({
@@ -30,6 +31,7 @@ export default function SiteLayout({
         <div className="relative z-10 flex-1">{children}</div>
         <Footer />
         <ChatWidget />
+        <PrivacyNoticeModal />
       </div>
     </LanguageProvider>
   );
